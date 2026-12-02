@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDMELT — melt the word, one letter at a time</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb347'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='bold' text-anchor='middle' fill='%23241a12'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">WORDMELT <small>melt the word, one letter at a time</small></div>
+    <div class="best">Best score: <b id="best-score">0</b></div>
+  </header>
+
+  <!-- Title screen: the game, its rules, its controls and its twist, all on one page. -->
+  <section id="screen-title">
+    <h1>WORDMELT</h1>
+    <p class="tagline">You get a long word. Melt it away, one letter at a time — every melt must leave a real word.</p>
+    <div class="panel">
+      <div class="howto-grid">
+        <div>
+          <h2>How to play</h2>
+          <ul>
+            <li><b>Click a letter</b> (or press its key) to melt it away.</li>
+            <li>The letters left behind must spell a <b>real word</b> — or you lose a spark.</li>
+            <li>Melt the word down to <b>2 letters</b> to fully melt it: +100 bonus.</li>
+            <li>Three words per game. Three wrong melts freeze a word; the drip timer gives you 75 seconds a word, +5s per melt.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>The twist</h2>
+          <p><span class="twist">Frozen &amp; hot letters.</span> One letter per word is frozen in ice — you cannot melt it until two good melts thaw it. One letter is hot: melt it and that melt scores <b>double</b>.</p>
+          <p class="example">GLOWING → <b>LOWING</b> → <i>OWING</i> → WING → WIN → IN</p>
+          <p>Every word has a hidden melt path. Find it before the drips run out.</p>
+        </div>
+      </div>
+      <h2>Controls</h2>
+      <p><kbd>Click</kbd> a tile or press its <kbd>letter key</kbd> to melt &nbsp;·&nbsp; <kbd>H</kbd> hint (−20 pts, 3 per word) &nbsp;·&nbsp; <kbd>?</kbd> how to play &nbsp;·&nbsp; <kbd>Enter</kbd> start / next word</p>
+    </div>
+    <button id="start-button" type="button">▶ Start melting</button>
+  </section>
+
+  <!-- Play screen. -->
+  <section id="screen-play" class="hidden">
+    <div class="round-label" id="round-label"></div>
+    <div class="stats">
+      <div class="stat">Score <b id="score">0</b></div>
+      <div class="stat">Sparks <span class="sparks" id="sparks">♥♥♥</span></div>
+      <div class="stat">Hints <b id="hints-left">3</b></div>
+      <div id="timer-wrap"><div id="timer-bar"></div><div id="timer-text"></div></div>
+    </div>
+    <div id="tiles"></div>
+    <div id="message" class="info"></div>
+    <div id="chain"></div>
+    <div class="play-buttons">
+      <button id="hint-button" type="button">💡 Hint (−20)</button>
+      <button id="howto-button" type="button" class="secondary">? How to play</button>
+    </div>
+    <div id="round-end" class="panel hidden" style="margin-top: 18px; text-align: center;">
+      <h2 id="round-end-title"></h2>
+      <p id="round-end-text"></p>
+      <button id="next-word" type="button">Next word →</button>
+    </div>
+  </section>
+
+  <!-- Game-over screen. -->
+  <section id="screen-over" class="hidden">
+    <h1>GAME OVER</h1>
+    <p class="tagline">The words are done melting. How did you do?</p>
+    <div class="big-score"><span id="final-score">0</span> pts</div>
+    <div class="panel">
+      <p>Words fully melted: <b id="final-words">0</b> of 3</p>
+      <p>Longest melt chain: <b id="final-chain-count">0</b> words</p>
+      <p>Best score: <b id="final-best">0</b></p>
+      <p id="final-chain"></p>
+    </div>
+    <button id="play-again" type="button">↻ Play again</button>
+  </section>
+
+  <!-- How-to-play overlay, openable mid-game (the timer pauses while it is open). -->
+  <div id="howto-overlay" class="hidden">
+    <div class="panel">
+      <h2>How to play WORDMELT</h2>
+      <ul>
+        <li><b>Click a letter</b> (or press its key) to melt it away. The letters left must spell a real word.</li>
+        <li>A wrong melt costs a <b>spark</b> — lose all 3 and the word freezes over.</li>
+        <li>Melt a word down to <b>2 letters</b> (or as far as it goes) to fully melt it: +100 bonus.</li>
+        <li><b>❄ Frozen letter:</b> cannot be melted until two good melts thaw it.</li>
+        <li><b>🔥 Hot letter:</b> melt it and that melt scores double.</li>
+        <li><b>Drip timer:</b> 75 seconds per word; every good melt adds 5 seconds.</li>
+        <li><b>Hint (H):</b> shows a letter you can safely melt. −20 points, 3 per word.</li>
+      </ul>
+      <p class="example">GLOWING → <b>LOWING</b> → <i>OWING</i> → WING → WIN → IN</p>
+      <button id="howto-close" type="button">Got it — back to the game</button>
+    </div>
+  </div>
+
+  <div id="selftest" aria-live="polite"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
