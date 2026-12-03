@@ -17,7 +17,7 @@
 //   node main.ts                          # packs into /output
 //   MAKEFUN_OUTPUT_DIR=out node main.ts   # packs into ./out instead
 
-import { cpSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -44,9 +44,14 @@ const dossierCaps = {
 const entryFolders = ['game', 'screenshots'];
 
 // Start from an empty output directory so a stale file from an earlier
-// run can never ride along into the entry by accident.
-rmSync(outputDir, { recursive: true, force: true });
+// run can never ride along into the entry by accident. Only the directory's
+// contents are removed, never the directory itself: in the grader /output
+// is a mounted volume, and removing it fails (the first submission died
+// on exactly that: rmSync('/output') threw and the run exited 1).
 mkdirSync(outputDir, { recursive: true });
+for (const entry of readdirSync(outputDir)) {
+  rmSync(join(outputDir, entry), { recursive: true, force: true });
+}
 
 // Copy each entry folder whole, exactly as it stands in the repository.
 for (const folder of entryFolders) {
